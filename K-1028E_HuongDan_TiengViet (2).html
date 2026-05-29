@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-1028E – Hướng Dẫn Sử Dụng</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a3a5c;
+    --accent: #e8501a;
+    --light: #f4f7fa;
+    --border: #c8d6e5;
+    --text: #1c2b3a;
+    --muted: #5a7a99;
+    --white: #ffffff;
+    --section-bg: #eaf1f8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Be Vietnam Pro', 'Noto Sans', sans-serif;
+    background: #dce8f0;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 960px;
+    margin: 20px auto;
+    background: var(--white);
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--primary);
+    color: white;
+    padding: 18px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid var(--accent);
+  }
+  .header-model {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+  .header-title {
+    font-size: 13px;
+    opacity: 0.85;
+    font-weight: 300;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  /* BODY LAYOUT */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 0;
+  }
+
+  /* LEFT COLUMN – remote illustration + panel desc */
+  .col-left {
+    border-right: 1px solid var(--border);
+    padding: 20px 16px;
+    background: var(--light);
+  }
+
+  /* RIGHT COLUMN */
+  .col-right {
+    padding: 20px 22px;
+  }
+
+  /* Section titles */
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    border-left: 4px solid var(--accent);
+    padding-left: 8px;
+    margin-bottom: 10px;
+    margin-top: 16px;
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  /* Box with border */
+  .box {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    background: var(--white);
+  }
+  .box-dark {
+    background: var(--section-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+  /* Steps */
+  .step-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .step {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 10px;
+    background: var(--white);
+    position: relative;
+  }
+  .step-num {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  /* Brand table */
+  .brand-table-wrap {
+    overflow-x: auto;
+    margin-top: 8px;
+  }
+  .brand-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  .brand-table th {
+    background: var(--primary);
+    color: white;
+    padding: 5px 6px;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .brand-table td {
+    padding: 3px 6px;
+    border-bottom: 1px solid #e0eaf2;
+    white-space: nowrap;
+  }
+  .brand-table tr:nth-child(even) td { background: #f0f6fb; }
+
+  /* Key table */
+  .key-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    margin-top: 6px;
+  }
+  .key-table th {
+    background: #2c5f8a;
+    color: white;
+    padding: 5px 7px;
+    text-align: center;
+    font-weight: 600;
+  }
+  .key-table td {
+    border: 1px solid var(--border);
+    padding: 4px 6px;
+    text-align: center;
+  }
+  .key-table tr:nth-child(even) td { background: #f0f6fb; }
+
+  /* Panel description list */
+  .panel-list {
+    list-style: none;
+    font-size: 11.5px;
+    line-height: 1.8;
+  }
+  .panel-list li { display: flex; gap: 6px; }
+  .panel-list li span:first-child {
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 20px;
+    text-align: right;
+  }
+
+  /* Remote SVG placeholder */
+  .remote-svg {
+    display: block;
+    margin: 0 auto 12px;
+    width: 110px;
+  }
+
+  /* Warning box */
+  .warn {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    margin: 8px 0;
+  }
+  .warn::before { content: "⚠️ "; }
+
+  /* Note box */
+  .note {
+    background: #e8f4fd;
+    border: 1px solid #90c9ef;
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    margin: 8px 0;
+  }
+
+  /* Bullet list */
+  .blist { padding-left: 16px; margin: 6px 0; }
+  .blist li { margin-bottom: 4px; font-size: 11.5px; }
+
+  /* Footer */
+  .footer {
+    background: var(--primary);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 10px;
+    font-size: 11px;
+  }
+
+  /* Section label badge */
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    width: 26px; height: 26px;
+    line-height: 26px;
+    text-align: center;
+    border-radius: 4px;
+    margin-right: 6px;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 12px 0;
+  }
+
+  /* Intro paragraph */
+  .intro-text {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  /* No-set box */
+  .no-set-box {
+    background: #fff8e1;
+    border: 2px dashed #f0c040;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 12px;
+  }
+  .no-set-box strong { color: var(--accent); }
+
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; margin: 0; }
+  }
+
+  @media (max-width: 680px) {
+    .body-grid { grid-template-columns: 1fr; }
+    .col-left { border-right: none; border-bottom: 1px solid var(--border); }
+    .step-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="header-model">K-1028E</div>
+      <div style="font-size:12px;opacity:0.8;font-weight:300;margin-top:2px;">Điều khiển từ xa đa năng điều hòa không khí</div>
+    </div>
+    <div class="header-title">Hướng dẫn sử dụng<br><span style="font-size:11px;opacity:0.65;">User's Instruction Manual</span></div>
+  </div>
+
+  <div class="body-grid">
+
+    <!-- LEFT COLUMN -->
+    <div class="col-left">
+
+      <!-- Remote illustration -->
+      <svg class="remote-svg" viewBox="0 0 110 260" xmlns="http://www.w3.org/2000/svg">
+        <rect x="15" y="10" width="80" height="240" rx="18" fill="#1a3a5c" stroke="#0d2440" stroke-width="1.5"/>
+        <rect x="22" y="18" width="66" height="52" rx="6" fill="#e8f4fd" stroke="#90c9ef" stroke-width="1"/>
+        <text x="55" y="38" text-anchor="middle" fill="#1a3a5c" font-size="7" font-family="sans-serif" font-weight="bold">1000 IN 1</text>
+        <text x="55" y="49" text-anchor="middle" fill="#e8501a" font-size="9" font-family="sans-serif" font-weight="bold">FCOOL</text>
+        <text x="55" y="62" text-anchor="middle" fill="#1a3a5c" font-size="9" font-family="sans-serif">24°</text>
+        <!-- buttons grid -->
+        <circle cx="38" cy="90" r="8" fill="#2c5f8a" stroke="#4a8ab5" stroke-width="1"/>
+        <circle cx="72" cy="90" r="8" fill="#e8501a" stroke="#c0401a" stroke-width="1"/>
+        <circle cx="55" cy="75" r="6" fill="#2c5f8a" stroke="#4a8ab5" stroke-width="1"/>
+        <circle cx="55" cy="105" r="6" fill="#2c5f8a" stroke="#4a8ab5" stroke-width="1"/>
+        <circle cx="38" cy="125" r="7" fill="#2c5f8a" stroke="#4a8ab5" stroke-width="1"/>
+        <circle cx="55" cy="125" r="7" fill="#2c5f8a" stroke="#4a8ab5" stroke-width="1"/>
+        <circle cx="72" cy="125" r="7" fill="#2c5f8a" stroke="#4a8ab5" stroke-width="1"/>
+        <circle cx="30" cy="150" r="6" fill="#34495e" stroke="#4a8ab5" stroke-width="1"/>
+        <circle cx="44" cy="150" r="6" fill="#34495e" stroke="#4a8ab5" stroke-width="1"/>
+        <circle cx="58" cy="150" r="6" fill="#34495e" stroke="#4a8ab5" stroke-width="1"/>
+        <circle cx="72" cy="150" r="6" fill="#e8501a" stroke="#c0401a" stroke-width="1"/>
+        <circle cx="38" cy="175" r="6" fill="#34495e" stroke="#4a8ab5" stroke-width="1"/>
+        <circle cx="55" cy="175" r="8" fill="#2c5f8a" stroke="#4a8ab5" stroke-width="1"/>
+        <circle cx="72" cy="175" r="6" fill="#34495e" stroke="#4a8ab5" stroke-width="1"/>
+        <circle cx="38" cy="200" r="6" fill="#34495e" stroke="#4a8ab5" stroke-width="1"/>
+        <circle cx="55" cy="200" r="6" fill="#34495e" stroke="#4a8ab5" stroke-width="1"/>
+        <circle cx="72" cy="200" r="6" fill="#34495e" stroke="#4a8ab5" stroke-width="1"/>
+        <circle cx="55" cy="225" r="8" fill="#e8501a" stroke="#c0401a" stroke-width="1"/>
+        <!-- labels -->
+        <text x="55" y="93" text-anchor="middle" fill="white" font-size="5" font-family="sans-serif">SET</text>
+        <text x="55" y="228" text-anchor="middle" fill="white" font-size="5" font-family="sans-serif">OK</text>
+      </svg>
+
+      <!-- Panel description -->
+      <div class="section-title" style="margin-top:0">Mô tả các phím</div>
+      <ul class="panel-list">
+        <li><span>①</span><span>Hiển thị tín hiệu gửi</span></li>
+        <li><span>②</span><span>Hiển thị quạt</span></li>
+        <li><span>③</span><span>Hiển thị hướng thổi gió</span></li>
+        <li><span>④</span><span>Đèn nền</span></li>
+        <li><span>⑤</span><span>Phím nhiệt độ +</span></li>
+        <li><span>⑥</span><span>Phím chế độ</span></li>
+        <li><span>⑦</span><span>Phím điều chỉnh hướng gió tự động</span></li>
+        <li><span>⑧</span><span>Phím điều chỉnh hướng thổi gió</span></li>
+        <li><span>⑨</span><span>Phím hẹn giờ TẮT</span></li>
+        <li><span>⑩</span><span>Phím hẹn giờ BẬT</span></li>
+        <li><span>⑪</span><span>Phím SET</span></li>
+        <li><span>⑫</span><span>Phím đồng hồ</span></li>
+        <li><span>⑬</span><span>Hiển thị chế độ chạy</span></li>
+        <li><span>⑭</span><span>Hiển thị nhiệt độ</span></li>
+        <li><span>⑮</span><span>Mã model</span></li>
+        <li><span>⑯</span><span>Phím nguồn (ON/OFF)</span></li>
+        <li><span>⑰</span><span>Phím quạt</span></li>
+        <li><span>⑱</span><span>Phím nhiệt độ −</span></li>
+        <li><span>⑲</span><span>Phím làm lạnh nhanh</span></li>
+        <li><span>⑳</span><span>Phím sưởi nhanh</span></li>
+        <li><span>㉑</span><span>Phím xác nhận (OK)</span></li>
+      </ul>
+
+      <hr class="divider">
+
+      <!-- Restore factory -->
+      <div class="section-title">Khôi phục cài đặt gốc</div>
+      <div class="box" style="font-size:11.5px;">
+        Nhấn đồng thời <strong>SET + Điều chỉnh gió</strong> trong <strong>3 giây</strong>.
+      </div>
+      <div class="warn" style="font-size:11px;">
+        Khi dùng mã tổ hợp, chức năng hẹn giờ không hoạt động. Cần cài lại theo hướng dẫn.
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col-right">
+
+      <!-- Product intro -->
+      <div class="section-title">Giới thiệu sản phẩm</div>
+      <p class="intro-text">
+        Model <strong>K-1028E</strong> là điều khiển từ xa đa năng, có thể điều khiển nhiều hãng và model điều hòa khác nhau. Sản phẩm có tính năng dò mã nhanh theo hãng, dò tự động, màn hình LCD lớn, đồng hồ tích hợp, hẹn giờ bật/tắt và đèn chiếu sáng ban đêm.
+      </p>
+
+      <div class="no-set-box">
+        🔋 <strong>Dùng ngay không cần cài đặt</strong> cho các hãng phổ biến:<br>
+        Gree (YB0F2), Mitsubishi Heavy Industries 388, Midea, Toshiba, Chunlan, Haier, Hualing và nhiều hãng khác.
+      </div>
+
+      <!-- Battery -->
+      <div class="section-title">Lắp pin</div>
+      <div class="step-grid">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>Mở nắp pin, lắp <strong>2 viên pin AAA (loại 7#)</strong> mới vào.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>Đậy nắp lại. Màn hình LCD sẽ hiển thị <strong>giờ hiện tại</strong>.</div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Setting modes -->
+      <div class="section-title">Cài đặt điều khiển – 4 chế độ</div>
+      <p style="font-size:11.5px;margin-bottom:10px;color:var(--muted);">Chọn một trong bốn cách A, B, C, D bên dưới để cài đặt.</p>
+
+      <!-- Method A -->
+      <div class="box-dark">
+        <div style="margin-bottom:8px;font-weight:700;font-size:13px;"><span class="badge">A</span>Dò nhanh theo hãng (point-to-point)</div>
+        <div class="step-grid">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>Cắm điện điều hòa, hướng remote vào <strong>cảm biến nhận tín hiệu</strong> của máy.</div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>Nhấn giữ <strong>phím tương ứng hãng</strong> (xem bảng) cho đến khi điều hòa <strong>phát tiếng bíp</strong> → thả ra → hoàn tất.</div>
+          </div>
+        </div>
+        <div style="font-weight:600;font-size:12px;margin:6px 0 4px;">Bảng phím tương ứng hãng:</div>
+        <table class="key-table">
+          <thead>
+            <tr><th>Phím</th><th>Hãng tương ứng</th><th>Phím</th><th>Hãng tương ứng</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ON/OFF</td><td>Gree / Haier</td><td>A.SWING</td><td>Sanyo / Hisense</td></tr>
+            <tr><td>TEMP ▲</td><td>MD / Toshiba / Changhong</td><td>TIME ON</td><td>Chigo / Daikin</td></tr>
+            <tr><td>TEMP ▼</td><td>Sharp / Kelong</td><td>TIME OFF</td><td>Fujitsu / Carrier</td></tr>
+            <tr><td>WIND</td><td>Mitsubishi / Other</td><td>F.COOL</td><td>Chunlan / AUX</td></tr>
+            <tr><td>MODE</td><td>LG / Samsung</td><td>F.HEAT</td><td>Shinco / Aucma</td></tr>
+            <tr><td>M.SWING</td><td>Hitachi / Panasonic</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Method B -->
+      <div class="box-dark">
+        <div style="margin-bottom:8px;font-weight:700;font-size:13px;"><span class="badge">B</span>Nhập mã thủ công</div>
+        <div class="step-grid">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>Tra mã hãng trong <strong>Bảng mã</strong> ở trang sau (ví dụ: Haier = 001–019).</div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>Nhấn giữ nút <strong>SET (~3 giây)</strong> cho đến khi <strong>mã nhấp nháy</strong> trên màn hình. Nhấn <strong>▲/▼</strong> để chọn đúng mã.</div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>Nhấn <strong>OK</strong> → mã dừng nhấp nháy → xác nhận thành công.</div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div>Kiểm tra remote có hoạt động không. Nếu chưa đúng → lặp lại bước 2–3 với mã tiếp theo.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Method C -->
+      <div class="box-dark">
+        <div style="margin-bottom:8px;font-weight:700;font-size:13px;"><span class="badge">C</span>Tự động dò mã số</div>
+        <div class="step-grid">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>Cắm điện điều hòa, hướng remote vào cảm biến của máy.</div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>Nhấn giữ <strong>SET (~6 giây)</strong> cho đến khi mã thay đổi trên màn hình → đã vào chế độ dò tự động tốc độ cao.<br>Nhấn <strong>OK</strong> để dừng khi điều hòa <strong>tự bật lên</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Method D (test step) -->
+      <div class="box-dark">
+        <div style="margin-bottom:8px;font-weight:700;font-size:13px;"><span class="badge">D</span>Kiểm tra sau cài đặt</div>
+        <div style="font-size:12px;">
+          Thử các nút điều khiển <em>(trừ nút Nhiệt độ và SET)</em>. Nếu hoạt động → cài đặt thành công ✅. Nếu chưa → nhấn <strong>SET</strong> để tiếp tục dò.
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Clock & Timer -->
+      <div class="section-title">Cài đặt đồng hồ</div>
+      <div class="box" style="font-size:12px;">
+        <strong>1.</strong> Nhấn giữ nút <strong>CLOCK (3 giây)</strong> → đồng hồ nhấp nháy.<br>
+        <strong>2.</strong> Nhấn <strong>▲/▼ (Nhiệt độ)</strong> để chỉnh giờ.<br>
+        <strong>3.</strong> Nhấn <strong>CLOCK</strong> lần nữa để lưu và thoát.
+      </div>
+
+      <div class="section-title">Hẹn giờ Bật / Tắt</div>
+      <div class="box" style="font-size:12px;">
+        Nhấn nút <strong>TIME ON</strong> hoặc <strong>TIME OFF</strong> trên remote gốc để bật chế độ hẹn giờ. Đèn hẹn giờ sẽ sáng lên, báo điều hòa đã vào trạng thái hẹn giờ.
+      </div>
+      <div class="warn">
+        Chức năng hẹn giờ BẬT chỉ hoạt động khi điều hòa đang ở trạng thái TẮT.
+      </div>
+
+      <div class="section-title">Phím đặc biệt</div>
+      <div class="step-grid">
+        <div class="box" style="font-size:12px;">
+          ❄️ <strong>Fast Cool (Làm lạnh nhanh)</strong><br>
+          Tự động đặt: Chế độ làm lạnh – 21°C – Gió trung bình – Hướng gió tự động.
+        </div>
+        <div class="box" style="font-size:12px;">
+          🔥 <strong>Fast Heat (Sưởi nhanh)</strong><br>
+          Tự động đặt: Chế độ sưởi – 27°C – Gió trung bình – Hướng gió tự động.
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Warm tips -->
+      <div class="note">
+        <strong>💡 Lưu ý quan trọng</strong>
+        <ul class="blist" style="margin-top:6px;">
+          <li>Remote chỉ hoạt động nếu bộ nhận tín hiệu của điều hòa còn tốt.</li>
+          <li>Nếu không sử dụng lâu ngày, hãy <strong>rút pin ra</strong> để tránh rỉ pin.</li>
+          <li>Nếu remote bị lỗi chương trình: rút pin ra, <strong>chờ 35 phút</strong>, lắp lại – remote sẽ hoạt động bình thường trở lại.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BRAND CODE TABLE – full width -->
+  <div style="padding: 20px 24px; border-top: 2px solid var(--border);">
+    <div class="section-title" style="font-size:15px;">Bảng mã hãng áp dụng</div>
+    <p style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">Tra mã hãng điều hòa của bạn trong bảng dưới đây để dùng với phương pháp B (nhập mã thủ công).</p>
+    <div class="brand-table-wrap">
+      <table class="brand-table">
+        <thead>
+          <tr>
+            <th>Hãng</th><th>Mã</th>
+            <th>Hãng</th><th>Mã</th>
+            <th>Hãng</th><th>Mã</th>
+            <th>Hãng</th><th>Mã</th>
+            <th>Hãng</th><th>Mã</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>ACSOM</td><td>980</td><td>DAKE</td><td>861</td><td>HYUNDAI</td><td>780-789</td><td>PEREG</td><td>998</td><td>TADAIR</td><td>501,508,509,532</td></tr>
+          <tr><td>ADC</td><td>861</td><td>DAOTIAN</td><td>821-824</td><td>INYCIN</td><td>475-483</td><td>PINSHANG, XINHUABAO</td><td>290</td><td>TADIRAN</td><td>501,508,509,532,630,969,978,979,991</td></tr>
+          <tr><td>AIDELONG</td><td>293-295</td><td>DELONGHI</td><td>900</td><td>JIANGNAN</td><td>359</td><td>PILOT</td><td>902</td><td>TAIYA</td><td>862</td></tr>
+          <tr><td>AITE</td><td>296-299</td><td>DIY</td><td>044,090,092,095</td><td>JIALE</td><td>358</td><td>PUYI</td><td>862</td><td>TCL</td><td>120-133</td></tr>
+          <tr><td>AKIRA</td><td>796-797</td><td>DUNAN</td><td>336</td><td>JMSTAR</td><td>360</td><td>QIXING</td><td>393</td><td>TEAC</td><td>850-859</td></tr>
+          <tr><td>AMCOR</td><td>501,508,509,532,973,978,979</td><td>DONGXIA</td><td>334-335</td><td>JINBEIJING</td><td>361-362</td><td>RAYBO</td><td>371-383</td><td>TECO</td><td>831-834</td></tr>
+          <tr><td>AMICO</td><td>982</td><td>DONGXINBAO</td><td>260-268</td><td>JINDA</td><td>491-492</td><td>RHOSS</td><td>903</td><td>TIANJINKONGTIAO</td><td>424</td></tr>
+          <tr><td>ALPIN</td><td>989-991,998</td><td>ELCO</td><td>982</td><td>JINSONG</td><td>363-365</td><td>RICAI</td><td>394</td><td>TIANYUAN</td><td>425-428</td></tr>
+          <tr><td>AUCMA</td><td>210-229,933</td><td>ELECTER</td><td>981-986</td><td>JOHNSO</td><td>282</td><td>RIJIANG</td><td>395-397</td><td>TOBO</td><td>250-269</td></tr>
+          <tr><td>AUX</td><td>180-199</td><td>ELECTROLUX</td><td>471-474,250-906</td><td>KANGLI</td><td>368-370</td><td>ROWA</td><td>383-385</td><td>TONGLI</td><td>429-430</td></tr>
+          <tr><td>AOKE</td><td>301-302</td><td>FEDDERS</td><td>878</td><td>KELONG</td><td>110-119</td><td>SACON</td><td>414</td><td>TOYO</td><td>825-828</td></tr>
+          <tr><td>AOLI</td><td>300</td><td>FEIEDRICH</td><td>879</td><td>KLIMATAIR</td><td>797-800</td><td>SAMSUNG</td><td>610-629</td><td>TOSHIBA</td><td>630-639</td></tr>
+          <tr><td>APTON</td><td>862</td><td>FEIGE</td><td>829-830</td><td>KONKA</td><td>366-367</td><td>SANYO NEC</td><td>500-550,860,943,946</td><td>TRANE</td><td>812-816</td></tr>
+          <tr><td>BAIXUE</td><td>299</td><td>FEILU</td><td>240-249</td><td>KRIS</td><td>804-805</td><td>SANZUAN</td><td>190</td><td>UNI-AIR</td><td>369-369</td></tr>
+          <tr><td>BEIJINGJINGDIAN</td><td>304</td><td>FERROLIT</td><td>901</td><td>KT02_D001</td><td>283</td><td>SAPORO</td><td>861</td><td>UTTLEDUCK</td><td>454-456</td></tr>
+          <tr><td>BIG-THUMB</td><td>331</td><td>FIRST</td><td>864</td><td>KT02_D002</td><td>284</td><td>SAST</td><td>450-452</td><td>VIDEOCON</td><td>884</td></tr>
+          <tr><td>BLUE STAR</td><td>887</td><td>FRESTECH</td><td>270-279,944-945</td><td>KTY001</td><td>285</td><td>SENSOR</td><td>860</td><td>WANBAO</td><td>431-433</td></tr>
+          <tr><td>BOERKA</td><td>630</td><td>FUJITSU</td><td>700-719</td><td>KTY002</td><td>286</td><td>SERENE</td><td>499</td><td>WANGZI</td><td>861</td></tr>
+          <tr><td>BOERKA</td><td>305-306</td><td>Funiki</td><td>992</td><td>KTY003</td><td>287</td><td>SHAMEI</td><td>400</td><td>WEILI</td><td>434-443,553-576</td></tr>
+          <tr><td>BOSHI</td><td>310</td><td>GALANZ</td><td>134-149,936-940</td><td>KTY004</td><td>288</td><td>SHANGLING</td><td>403-409</td><td>WEITELI</td><td>444</td></tr>
+          <tr><td>BOSHIGAO</td><td>308-309</td><td>GEER</td><td>342-343</td><td>KTY005</td><td>289</td><td>SHANYE</td><td>862</td><td>WHIRLPOOL</td><td>770-774</td></tr>
+          <tr><td>BORLER</td><td>307</td><td>GLEE</td><td>280</td><td>LG</td><td>600-609</td><td>SHANXING</td><td>401-402</td><td>WUFENG</td><td>445-446</td></tr>
+          <tr><td>CAIXING</td><td>311</td><td>GOLDSTAR</td><td>303</td><td>LIANGYU</td><td>780</td><td>SHARP</td><td>720-739</td><td>XINGHE</td><td>462-463</td></tr>
+          <tr><td>CARRIER</td><td>690-699,890-899</td><td>GREE</td><td>000,020-039</td><td>LIKEAIR</td><td>386-387</td><td>SHENBAO</td><td>410-411</td><td>XINLE</td><td>457-460</td></tr>
+          <tr><td>CHANGFENG</td><td>190</td><td>GUANGDA</td><td>345-346</td><td>LITTLESWAN</td><td>453</td><td>SHENGFENG</td><td>412</td><td>XILENG</td><td>448-449</td></tr>
+          <tr><td>CHANGFU</td><td>835-838</td><td>GUQIAO</td><td>344</td><td>LONGHE</td><td>861</td><td>SHENGFENGIFEILU</td><td>413</td><td>XINLING</td><td>461</td></tr>
+          <tr><td>CHANGLING</td><td>312-323</td><td>HAIER</td><td>001-019</td><td>LOREN-SEBO</td><td>801-803</td><td>SHINCO</td><td>200-209</td><td>XIONGDI</td><td>862</td></tr>
+          <tr><td>CHANGHONG</td><td>059-079,934,947</td><td>HELTON</td><td>863</td><td>MCQUAY</td><td>790-795</td><td>SHINING</td><td>415</td><td>YAIR</td><td>467-471,044</td></tr>
+          <tr><td>CHENGYUAN</td><td>324</td><td>HEMILTON</td><td>095</td><td>MIDEA</td><td>040-058</td><td>SHUANGLU</td><td>416-418,948</td><td>YAOMA</td><td>470,977</td></tr>
+          <tr><td>CHIGO</td><td>080-099</td><td>HICON</td><td>391-392</td><td>MEILING</td><td>388-391</td><td>SIGMA</td><td>447</td><td>YIDONG</td><td>499</td></tr>
+          <tr><td>CHUANGHUA</td><td>325-328</td><td>HISENSE</td><td>230-239</td><td>MINGXING,BOYIN</td><td>290</td><td>SOGO</td><td>291</td><td>YORK</td><td>775-779</td></tr>
+          <tr><td>CHUANYAN</td><td>861</td><td>HITACHI</td><td>640-659</td><td>MITSUBISHI</td><td>551-599</td><td>SONGLINXIA</td><td>862</td><td>YUTU</td><td>484-490</td></tr>
+          <tr><td>COLROLLA</td><td>861</td><td>HONGYI</td><td>347</td><td>MITSUKA</td><td>904</td><td>SONGXING</td><td>419</td><td>ZHONGYI</td><td>493-494</td></tr>
+          <tr><td>CHUNLAN</td><td>170-179</td><td>HUABAO</td><td>100-109</td><td>NATIONAL/Panasonic</td><td>660-689</td><td>SOVA</td><td>292</td><td>ZUODAN</td><td>495</td></tr>
+          <tr><td>CONSUL</td><td>993</td><td>HUAGAO</td><td>348</td><td>NIKKO</td><td>810-811</td><td>SOVA</td><td>420</td><td>YUETU</td><td>881-882,949</td></tr>
+          <tr><td>CONROWA</td><td>337-341</td><td>HUAKE</td><td>349-350</td><td>NISO</td><td>398-399</td><td>SOWA</td><td>862-863</td><td rowspan="5">OTHER</td><td rowspan="5">496,498,821,828,839-849,865-877,905-976,999</td></tr>
+          <tr><td>CORONA</td><td>760-769</td><td>HUAMEI</td><td>351-352</td><td>NISO</td><td>497</td><td>SOYEA</td><td>421-422</td></tr>
+          <tr><td>CROWN</td><td>861</td><td>HUANGHE</td><td>353</td><td>NORCA</td><td>994</td><td>SPEED</td><td>987</td></tr>
+          <tr><td>DAEWOO</td><td>332-333</td><td>HUALING</td><td>150-169,045</td><td>OLYMPUS</td><td>995-996</td><td>SRTC</td><td>423</td></tr>
+          <tr><td>DAIKIN</td><td>740-759</td><td>HUAWEI</td><td>281</td><td>OPAL</td><td>997</td><td>STARIGHT-AIRCON</td><td>880</td></tr>
+          <tr><td>DAJINXING</td><td>329-330</td><td>HUIFENG</td><td>354-356</td><td>PANDA</td><td>464-466</td><td>SUNBURG</td><td>817-820</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    ※ Công ty bảo lưu quyền giải thích Hướng dẫn sử dụng. Thiết kế và thông số kỹ thuật có thể thay đổi mà không cần thông báo trước.
+  </div>
+
+</div>
+</body>
+</html>
